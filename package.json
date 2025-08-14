@@ -1,0 +1,22 @@
+{
+  "name": "codecheckerexecutable",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "exe": "npx esbuild index.js --bundle --platform=node --outfile=bundle.js && \\\n    ./node --experimental-sea-config sea-config.json && \\\n    cp $(command -v ./node) ./hello && \\\n    codesign --remove-signature hello && \\\n    npx postject hello NODE_SEA_BLOB sea-prep.blob  --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2  --macho-segment-name NODE_SEA --overwrite && \\\n    codesign --sign - hello && \\\n    ./hello",
+    "win-exe":" npx esbuild index.js --bundle --platform=node --outfile=bundle.js && node-win.exe --experimental-sea-config sea-config.json && copy node-win.exe hello-win.exe  &&  npx postject hello-win.exe NODE_SEA_BLOB sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 --overwrite && hello-win.exe"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "commander": "^14.0.0",
+    "express": "^5.1.0",
+    "prompt-sync": "^4.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.8"
+  }
+}

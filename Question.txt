@@ -1,0 +1,52 @@
+🧾 Question Title:
+Build a RESTful Book Management Server using Node.js and Express
+
+📄 Problem Statement:
+Create a REST API server using Node.js with Express to manage a collection of books. The data should be stored in-memory (no database) and support full CRUD functionality.
+
+Each book should have the following structure:
+
+json
+Copy
+Edit
+{
+  "id": number,         // Auto-incremented unique ID
+  "title": string,
+  "author": string,
+  "year": number
+}
+🧑‍💻 Server Requirements:
+Implement the following API endpoints:
+
+✅ GET /books
+Return a list of all books.
+
+✅ GET /books/:id
+Return a single book by ID.
+
+If not found, return 404.
+
+✅ POST /books
+Create a new book.
+
+Expect title, author, and year in the request body.
+
+Auto-generate the id.
+
+Return the created book.
+
+✅ PUT /books/:id
+Update an existing book by ID.
+
+Accept partial or full updates via request body.
+
+Return the updated book.
+
+Return 404 if the book is not found.
+
+✅ DELETE /books/:id
+Delete a book by ID.
+
+Return a success message if deleted.
+
+Return 404 if not found.

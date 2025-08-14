@@ -1,0 +1,6 @@
+
+🚀 Starting Anti-Hardcoding Book API Test...
+
+❌ Unexpected token '<', "<!DOCTYPE "... is not valid JSON
+
+❌ Test failed.
