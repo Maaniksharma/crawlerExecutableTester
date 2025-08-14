@@ -5,7 +5,7 @@ const { CrawlerEngine } = require("./crawler-with-search/src/CrawlerEngine.js");
 
 const execAsync = promisify(exec);
 
-async function testCrawler(crawlerFilePath) {
+async function testCrawler(crawlerFilePath, visitedFilePath) {
   console.log("Running crawler tests...");
 
   const seedUrl = "https://codequotient.com";
@@ -23,20 +23,17 @@ async function testCrawler(crawlerFilePath) {
   await runCrawler(crawlerFilePath, seedUrl, targetDirectory, maxDepth);
 
   // Step 4: Compare keywordIndex.txt
-  const keywordFileContent = await fs.readFile(
-    `${targetDirectory}/keywordIndex.txt`,
-    "utf-8"
-  );
-  const verifiedKeywordFileContent = await fs.readFile(
-    `./crawler-with-search/${targetDirectory}/keywordIndex.txt`,
+  const visitedFileContent = await fs.readFile(`${visitedFilePath}`, "utf-8");
+  const verifiedVisitedFileContent = await fs.readFile(
+    `./crawler-with-search/${targetDirectory}/visited.txt`,
     "utf-8"
   );
 
   let resultMessage;
-  if (keywordFileContent !== verifiedKeywordFileContent) {
-    resultMessage = "Keyword file content does not match expected output.";
+  if (visitedFileContent !== verifiedVisitedFileContent) {
+    resultMessage = "Visited file content does not match expected output.";
   } else {
-    resultMessage = "Keyword file content matches expected output.";
+    resultMessage = "Visited file content matches expected output.";
   }
 
   console.log("Crawler tests completed successfully!");

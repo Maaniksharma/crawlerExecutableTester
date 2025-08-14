@@ -14,6 +14,11 @@ program.option(
   "crawler executable file path",
   "./crawler/main"
 );
+program.option(
+  "--vp, --vpath <string>",
+  "visited file path",
+  "./crawler/visited.txt"
+);
 
 program.parse();
 
@@ -31,7 +36,7 @@ async function init() {
     const results = await testBookApi(hostUrl, bookPayload);
     await saveTestResults(results);
   } else {
-    const results = await testCrawler(options.fpath);
+    const results = await testCrawler(options.fpath, options.vpath);
     await saveTestResults(results);
   }
 }
